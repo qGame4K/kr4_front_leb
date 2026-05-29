@@ -1,36 +1,5 @@
 # Контрольная работа 4
 
-Проект подготовлен как итог практических занятий 19-23 по дисциплине «Фронтенд и бэкенд разработка».
-
-## Что реализовано
-
-- REST API на Node.js и Express.
-- CRUD пользователей в PostgreSQL: `/api/users`.
-- CRUD пользователей в NoSQL MongoDB: `/api/mongo-users`.
-- CRUD товаров в PostgreSQL: `/api/products`.
-- Redis-кэширование:
-  - `GET /api/users` и `GET /api/users/:id` на 1 минуту;
-  - `GET /api/products` и `GET /api/products/:id` на 10 минут.
-- Очистка кэша при создании, обновлении и удалении пользователей/товаров.
-- Балансировка нагрузки через Nginx между несколькими backend-сервисами.
-- Отказоустойчивость Nginx через `max_fails` и `fail_timeout`.
-- Альтернативный балансировщик HAProxy на отдельном порту.
-- Полный запуск через Docker Compose.
-
-## Структура
-
-```text
-.
-├── backend/              # Node.js Express API
-├── docker-compose.yml    # Сервисы приложения, БД, Redis и балансировщики
-├── nginx.conf            # Nginx upstream с основными и backup backend
-├── haproxy.cfg           # Альтернативная балансировка через HAProxy
-├── practice_19.md
-├── practice_20.md
-├── practice_21.md
-├── practice_22.md
-├── practice_23.md
-└── practice_24.md
 ```
 
 ## Запуск
@@ -63,7 +32,7 @@ docker compose down
 docker compose down -v
 ```
 
-## Проверка балансировки
+## Проверка балансироdocker compose stop backend1 backen
 
 Повторите запрос несколько раз:
 
@@ -87,7 +56,7 @@ curl http://localhost/
 Проверка отказоустойчивости:
 
 ```bash
-docker compose stop backend1
+docker compose start backend1 backend2
 curl http://localhost/
 ```
 
@@ -186,7 +155,3 @@ cd backend
 npm install
 npm test
 ```
-
-## Ссылка для сдачи
-
-После публикации проекта необходимо сделать репозиторий открытым и прикрепить ссылку в СДО: «Задания текущего контроля -> Контрольная работа №4».
